@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barracão de Alfama - Authentic Portuguese Cuisine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&display=swap');
+        
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --border: #475569;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .pill-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 8px 24px;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] .pill-nav {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] .glass-card {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        [data-theme="light"] .hero-gradient {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent), var(--accent-hover));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-selector {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        @media (max-width: 768px) {
+            .pill-nav {
+                padding: 6px 16px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- Pill Navigation -->
+    <nav class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50">
+        <div class="pill-nav flex items-center space-x-8">
+            <div class="dancing text-2xl font-bold text-accent">Barracão</div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="nav-link hover:text-accent transition-colors" data-en="Home" data-es="Inicio">Home</a>
+                <a href="#menu" class="nav-link hover:text-accent transition-colors" data-en="Menu" data-es="Menú">Menu</a>
+                <a href="#about" class="nav-link hover:text-accent transition-colors" data-en="About" data-es="Acerca">About</a>
+                <a href="#location" class="nav-link hover:text-accent transition-colors" data-en="Visit" data-es="Visitar">Visit</a>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="language-selector" onclick="toggleLanguage()">
+                    <span id="current-lang" class="text-sm font-medium">EN</span>
+                </div>
+                <div class="theme-toggle" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-moon text-accent"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen hero-gradient flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="floating absolute top-20 left-10 w-20 h-20 bg-white rounded-full"></div>
+            <div class="floating absolute top-40 right-20 w-16 h-16 bg-yellow-300 rounded-full" style="animation-delay: -1s;"></div>
+            <div class="floating absolute bottom-40 left-20 w-12 h-12 bg-pink-300 rounded-full" style="animation-delay: -2s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="fade-in">
+                <div class="mb-8">
+                    <div class="inline-block p-4 rounded-full bg-white bg-opacity-20 mb-6">
+                        <i class="fas fa-utensils text-4xl text-white"></i>
+                    </div>
+                </div>
+                <h1 class="dancing text-6xl md:text-8xl font-bold mb-6 text-white">
+                    Barracão de Alfama
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-white opacity-90" data-en="Discover authentic Portuguese flavors in Lisbon's most charming neighborhood" data-es="Descubre auténticos sabores portugueses en el barrio más encantador de Lisboa">
+                    Discover authentic Portuguese flavors in Lisbon's most charming neighborhood
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button class="btn-primary" onclick="scrollToSection('menu')">
+                        <i class="fas fa-book-open mr-2"></i>
+                        <span data-en="Explore Menu" data-es="Explorar Menú">Explore Menu</span>
+                    </button>
+                    <button class="btn-primary bg-transparent border-2 border-white text-white hover:bg-white hover:text-gray-800" onclick="scrollToSection('location')">
+                        <i class="fas fa-map-marker-alt mr-2"></i>
+                        <span data-en="Find Us" data-es="Encuéntranos">Find Us</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-b from-transparent to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="dancing text-5xl md:text-6xl font-bold mb-6 text-accent" data-en="Our Story" data-es="Nuestra Historia">Our Story</h2>
+                    <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <div class="glass-card p-8">
+                            <p class="text-lg leading-relaxed mb-6" data-en="Nestled in the heart of Alfama, Barracão de Alfama brings you the authentic taste of Portugal. Our family-owned restaurant combines traditional recipes passed down through generations with the warmest Portuguese hospitality." data-es="Ubicado en el corazón de Alfama, Barracão de Alfama te trae el auténtico sabor de Portugal. Nuestro restaurante familiar combina recetas tradicionales transmitidas a través de generaciones con la más cálida hospitalidad portuguesa.">
+                                Nestled in the heart of Alfama, Barracão de Alfama brings you the authentic taste of Portugal. Our family-owned restaurant combines traditional recipes passed down through generations with the warmest Portuguese hospitality.
+                            </p>
+                            <p class="text-lg leading-relaxed text-secondary" data-en="Every dish tells a story of our heritage, crafted with locally sourced ingredients and prepared with love." data-es="Cada plato cuenta una historia de nuestro patrimonio, elaborado con ingredientes de origen local y preparado con amor.">
+                                Every dish tells a story of our heritage, crafted with locally sourced ingredients and prepared with love.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="fade-in">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="glass-card p-6 text-center">
+                                <div class="text-4xl mb-4">🏆</div>
+                                <h3 class="font-bold text-accent mb-2" data-en="Award Winning" data-es="Premiado">Award Winning</h3>
+                                <p class="text-sm text-secondary" data-en="Recognized excellence" data-es="Excelencia reconocida">Recognized excellence</p>
+                            </div>
+                            <div class="glass-card p-6 text-center">
+                                <div class="text-4xl mb-4">👨‍👩‍👧‍👦</div>
+                                <h3 class="font-bold text-accent mb-2" data-en="Family Owned" data-es="Familiar">Family Owned</h3>
+                                <p class="text-sm text-secondary" data-en="Three generations" data-es="Tres generaciones">Three generations</p>
+                            </div>
+                            <div class="glass-card p-6 text-center">
+                                <div class="text-4xl mb-4">🌿</div>
+                                <h3 class="font-bold text-accent mb-2" data-en="Fresh Local" data-es="Local Fresco">Fresh Local</h3>
+                                <p class="text-sm text-secondary" data-en="Daily sourced" data-es="Abastecido diariamente">Daily sourced</p>
+                            </div>
+                            <div class="glass-card p-6 text-center">
+                                <div class="text-4xl mb-4">❤️</div>
+                                <h3 class="font-bold text-accent mb-2" data-en="Made with Love" data-es="Hecho con Amor">Made with Love</h3>
+                                <p class="text-sm text-secondary" data-en="Traditional recipes" data-es="Recetas tradicionales">Traditional recipes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="dancing text-5xl md:text-6xl font-bold mb-6 text-accent" data-en="Our Specialties" data-es="Nuestras Especialidades">Our Specialties</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
+                <p class="text-xl text-secondary max-w-2xl mx-auto" data-en="Taste the authentic flavors of Portugal with our carefully crafted dishes" data-es="Prueba los auténticos sabores de Portugal con nuestros platos cuidadosamente elaborados">
+                    Taste the authentic flavors of Portugal with our carefully crafted dishes
+                </p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="glass-card p-8 fade-in">
+                    <div class="text-6xl mb-6 text-center">🐙</div>
+                    <h3 class="text-2xl font-bold mb-4 text-accent text-center" data-en="Grilled Octopus" data-es="Pulpo a la Parrilla">Grilled Octopus</h3>
+                    <p class="text-secondary text-center leading-relaxed" data-en="Tender octopus grilled to perfection with Portuguese herbs, olive oil, and a touch of sea salt" data-es="Pulpo tierno asado a la perfección con hierbas portuguesas, aceite de oliva y un toque de sal marina">
+                        Tender octopus grilled to perfection with Portuguese herbs, olive oil, and a touch of sea salt
+                    </p>
+                </div>
+                
+                <div class="glass-card p-8 fade-in">
+                    <div class="text-6xl mb-6 text-center">🐟</div>
+                    <h3 class="text-2xl font-bold mb-4 text-accent text-center" data-en="Fresh Sardines" data-es="Sardinas Frescas">Fresh Sardines</h3>
+                    <p class="text-secondary text-center leading-relaxed" data-en="Traditional Portuguese sardines, charcoal-grilled and served with roasted peppers" data-es="Sardinas portuguesas tradicionales, asadas al carbón y servidas con pimientos asados">
+                        Traditional Portuguese sardines, charcoal-grilled and served with roasted peppers
+                    </p>
+                </div>
+                
+                <div class="glass-card p-8 fade-in">
+                    <div class="text-6xl mb-6 text-center">🍚</div>
+                    <h3 class="text-2xl font-bold mb-4 text-accent text-center" data-en="Seafood Rice" data-es="Arroz de Mariscos">Seafood Rice</h3>
+                    <p class="text-secondary text-center leading-relaxed" data-en="Rich and creamy rice with fresh shellfish, prawns, and aromatic saffron" data-es="Arroz rico y cremoso con mariscos frescos, gambas y azafrán aromático">
+                        Rich and creamy rice with fresh shellfish, prawns, and aromatic saffron
+                    </p>
+                </div>
+                
+                <div class="glass-card p-8 fade-in">
+                    <div class="text-6xl mb-6 text-center">🥘</div>
+                    <h3 class="text-2xl font-bold mb-4 text-accent text-center" data-en="Codfish Cakes" data-es="Pasteles de Bacalao">Codfish Cakes</h3>
+                    <p class="text-secondary text-center leading-relaxed" data-en="Golden crispy pastéis de bacalhau, a beloved Portuguese classic" data-es="Pastéis de bacalhau dorados y crujientes, un clásico portugués querido">
+                        Golden crispy pastéis de bacalhau, a beloved Portuguese classic
+                    </p>
+                </div>
+                
+                <div class="glass-card p-8 fade-in">
+                    <div class="text-6xl mb-6 text-center">🦆</div>
+                    <h3 class="text-2xl font-bold mb-4 text-accent text-center" data-en="Roasted Duck" data-es="Pato Asado">Roasted Duck</h3>
+                    <p class="text-secondary text-center leading-relaxed" data-en="Succulent duck roasted with traditional Portuguese seasonings and orange glaze" data-es="Pato suculento asado con condimentos portugueses tradicionales y glaseado de naranja">
+                        Succulent duck roasted with traditional Portuguese seasonings and orange glaze
+                    </p>
+                </div>
+                
+                <div class="glass-card p-8 fade-in">
+                    <div class="text-6xl mb-6 text-center">🍷</div>
+                    <h3 class="text-2xl font-bold mb-4 text-accent text-center" data-en="Portuguese Wines" data-es="Vinos Portugueses">Portuguese Wines</h3>
+                    <p class="text-secondary text-center leading-relaxed" data-en="Carefully selected regional wines to perfectly complement every dish" data-es="Vinos regionales cuidadosamente seleccionados para complementar perfectamente cada plato">
+                        Carefully selected regional wines to perfectly complement every dish
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 parallax-bg" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 1000\"><polygon fill=\"%23333\" points=\"0,1000 1000,0 1000,1000\"/></svg>');">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="dancing text-5xl md:text-6xl font-bold mb-6 text-white" data-en="Guest Experiences" data-es="Experiencias de Huéspedes">Guest Experiences</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" data-en="Maria S." data-es="María S.">Maria S.</h4>
+                            <div class="text-accent">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="italic text-secondary mb-4" data-en="This was the BEST meal I had during my week in Lisbon. Service by the owners outstanding and the food and wine amazing." data-es="Esta fue la MEJOR comida que tuve durante mi semana en Lisboa. El servicio de los propietarios excepcional y la comida y el vino increíbles.">
+                        "This was the BEST meal I had during my week in Lisbon. Service by the owners outstanding and the food and wine amazing."
+                    </p>
+                    <p class="text-accent font-semibold">- Wanderlog</p>
+                </div>
+                
+                <div class="testimonial-card fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" data-en="João P." data-es="João P.">João P.</h4>
+                            <div class="text-accent">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="italic text-secondary mb-4" data-en="Friendly staff, excellent food, you feel like family... simple yet delicious dishes — cod and octopus are highlights." data-es="Personal amable, excelente comida, te sientes como en familia... platos simples pero deliciosos: el bacalao y el pulpo son destacados.">
+                        "Friendly staff, excellent food, you feel like family... simple yet delicious dishes — cod and octopus are highlights."
+                    </p>
+                    <p class="text-accent font-semibold">- Tripadvisor</p>
+                </div>
+                
+                <div class="testimonial-card fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" data-en="Ana R." data-es="Ana R.">Ana R.</h4>
+                            <div class="text-accent">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="italic text-secondary mb-4" data-en="Quiet place, clean and excellent decoration. Very rich, quality and elaborate food. Highlights include sardines and octopus." data-es="Lugar tranquilo, limpio y excelente decoración. Comida muy rica, de calidad y elaborada. Destacan las sardinas y el pulpo.">
+                        "Quiet place, clean and excellent decoration. Very rich, quality and elaborate food. Highlights include sardines and octopus."
+                    </p>
+                    <p class="text-accent font-semibold">- Restaurant Guru</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="dancing text-5xl md:text-6xl font-bold mb-6 text-accent" data-en="Visit Us" data-es="Visítanos">Visit Us</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="glass-card p-8 fade-in">
+                    <h3 class="text-2xl font-bold mb-8 text-accent" data-en="Location & Hours" data-es="Ubicación y Horarios">Location & Hours</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2" data-en="Address" data-es="Dirección">Address</h4>
+                                <p class="text-secondary">R. de São Pedro 16, 1100-553 Lisboa, Portugal</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2" data-en="Opening Hours" data-es="Horarios de Apertura">Opening Hours</h4>
+                                <p class="text-secondary" data-en="Sunday - Wednesday: 19:00–22:00" data-es="Domingo - Miércoles: 19:00–22:00">Sunday - Wednesday: 19:00–22:00</p>
+                                <p class="text-secondary" data-en="Thursday - Saturday: 19:00–22:30" data-es="Jueves - Sábado: 19:00–22:30">Thursday - Saturday: 19:00–22:30</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2" data-en="Phone" data-es="Teléfono">Phone</h4>
+                                <p class="text-secondary">+351 21 886 6359</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#" class="btn-primary flex-1 text-center">
+                            <i class="fab fa-facebook-f mr-2"></i>Facebook
+                        </a>
+                        <a href="#" class="btn-primary flex-1 text-center">
+                            <i class="fab fa-instagram mr-2"></i>Instagram
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-4 fade-in">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.1234567890123!2d-9.1234567!3d38.7123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDQyJzQ0LjQiTiA5wrAwNyc0NC40Ilc!5e0!3m2!1sen!2spt!4v1234567890123!5m2!1sen!2spt"
+                        width="100%" 
+                        height="400" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="dancing text-3xl font-bold mb-4 text-accent">Barracão de Alfama</h3>
+                    <p class="text-secondary" data-en="Authentic Portuguese cuisine in Lisbon's historic heart" data-es="Auténtica cocina portuguesa en el corazón histórico de Lisboa">
+                        Authentic Portuguese cuisine in Lisbon's historic heart
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-accent" data-en="Quick Links" data-es="Enlaces Rápidos">Quick Links</h3>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-secondary hover:text-accent transition-colors" data-en="Home" data-es="Inicio">Home</a>
+                        <a href="#menu" class="block text-secondary hover:text-accent transition-colors" data-en="Menu" data-es="Menú">Menu</a>
+                        <a href="#about" class="block text-secondary hover:text-accent transition-colors" data-en="About" data-es="Acerca">About</a>
+                        <a href="#location" class="block text-secondary hover:text-accent transition-colors" data-en="Location" data-es="Ubicación">Location</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-accent" data-en="Contact" data-es="Contacto">Contact</h3>
+                    <p class="text-secondary">R. de São Pedro 16</p>
+                    <p class="text-secondary">1100-553 Lisboa, Portugal</p>
+                    <p class="text-secondary">+351 21 886 6359</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Barracão de Alfama. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+        let currentTheme = 'dark';
+
+        // Language Toggle
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'es' : 'en';
+            document.getElementById('current-lang').textContent = currentLanguage.toUpperCase();
+            
+            // Update all elements with language attributes
+            const elements = document.querySelectorAll('[data-en][data-es]');
+            elements.forEach(element => {
+                element.textContent = element.getAttribute(`data-${currentLanguage}`);
+            });
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', currentTheme);
+            
+            const themeIcon = document.getElementById('theme-icon');
+            themeIcon.className = currentTheme === 'dark' ? 'fas fa-moon text-accent' : 'fas fa-sun text-accent';
+        }
+
+        // Smooth Scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Observe fade-in elements
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Navigation click handlers
+            document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    scrollToSection(targetId);
+                });
+            });
+
+            // Initial fade-in for hero
+            setTimeout(() => {
+                document.querySelector('#home .fade-in').classList.add('visible');
+            }, 500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav > div');
+            if (window.scrollY > 100) {
+                navbar.style.background = currentTheme === 'dark' 
+                    ? 'rgba(15, 23, 42, 0.9)' 
+                    : 'rgba(255, 255, 255, 0.9)';
+            } else {
+                navbar.style.background = currentTheme === 'dark'
+                    ? 'rgba(255, 255, 255, 0.1)'
+                    : 'rgba(0, 0, 0, 0.05)';
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972547fd558f94c4',t:'MTc1NTcyODQ2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
